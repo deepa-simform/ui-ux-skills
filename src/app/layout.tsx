@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { Toaster } from "@/components/ui/sonner";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -16,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Healthcare Analytics Dashboard",
+  title: "Analytics Dashboard — NexusAI",
   description:
-    "Liquid Glass healthcare analytics experience built with shadcn/ui.",
+    "Premium dark-mode admin analytics dashboard with glassmorphism style.",
 };
 
 export default function RootLayout({
@@ -32,11 +33,14 @@ export default function RootLayout({
       className={cn(
         geistSans.variable,
         geistMono.variable,
-        "font-sans",
+        "font-sans dark",
         inter.variable,
       )}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }

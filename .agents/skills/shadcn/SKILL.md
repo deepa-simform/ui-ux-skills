@@ -48,6 +48,14 @@ The JSON above contains the project config and installed components. Use `npx sh
 4. **Use semantic colors.** `bg-primary`, `text-muted-foreground` — never raw values like `bg-blue-500`.
 5. **Token-first styling only.** Put reusable CSS variables/tokens in the configured global stylesheet (`tailwindCssFile`) and consume them through semantic classes.
 6. **Follow framework architecture.** In Next.js App Router, keep `app/*` files thin and compose pages from feature components.
+7. **Always use shadcn components — no custom HTML replacements.** Every standard UI structure must use the corresponding shadcn primitive:
+   - Navigation/sidebar → `Sidebar`, `SidebarProvider`, `SidebarMenu`, `SidebarMenuButton`
+   - Data grid → `Table`, `TableHeader`, `TableRow`, `TableCell`
+   - Overlay → `Dialog`, `Sheet`, `Popover`, `DropdownMenu`
+   - Inputs → `Input`, `Select`, `Checkbox`, `RadioGroup`, `Switch`
+   - Feedback → `Alert`, `Badge`, `Sonner` (toast), `Progress`
+   - Layout → `Card`, `Separator`, `Tabs`, `Accordion`
+   - Never substitute with plain `<aside>`, `<nav>`, `<ul>`, `<table>`, `<dialog>`, or other raw HTML when a shadcn component exists.
 
 ## Critical Rules
 
@@ -63,7 +71,7 @@ These rules are **always enforced**. Each links to a file with Incorrect/Correct
 - **Use `cn()` for conditional classes.** Don't write manual template literal ternaries.
 - **No manual `z-index` on overlay components.** Dialog, Sheet, Popover, etc. handle their own stacking.
 - **No inline style objects for theme styling.** Do not set colors/gradients/shadows via `style={{ ... }}` when the value can live in tokens/utilities.
-- **Custom CSS belongs in global CSS.** Add variables, utility aliases, and theme-level CSS only in `tailwindCssFile` (for this project: `src/app/globals.css`), not inline per page/component.
+- **Prefer Tailwind classes in components over custom CSS.** Write styles as Tailwind utility classes directly on JSX elements. Only add CSS to `tailwindCssFile` (`src/app/globals.css`) for CSS custom properties/variables, global theme tokens, or reusable utility aliases — and always use `@apply` for those utility aliases rather than raw CSS declarations. Never add one-off, component-scoped CSS rules to the global file.
 - **Equal-size elements always use `size-*`.** Includes icons, avatars, badges, status dots, and decorative circles.
 
 ### Data & Content Rules (MANDATORY)
@@ -256,7 +264,7 @@ Before returning any implementation, mentally verify all items below. If any ite
 
 - [ ] **Component-first**: Used existing shadcn components where available; no unnecessary custom markup.
 - [ ] **Token/theming discipline**: No raw theme color styling in component `style={{ ... }}` blocks when tokens/utilities can be used.
-- [ ] **Global CSS placement**: Any new reusable CSS variables/theme rules were added in `tailwindCssFile` (project default: `src/app/globals.css`).
+- [ ] **Global CSS placement**: Styles are written as Tailwind classes in components. Only CSS custom properties, global theme tokens, or `@apply`-based utility aliases were added to `tailwindCssFile` (`src/app/globals.css`). No one-off CSS rules were placed in the global file.
 - [ ] **Sizing rule**: Equal width/height uses `size-*`, not paired `w-* h-*`.
 - [ ] **Next.js composition**: Route files (`app/page.tsx`, `app/layout.tsx`) remain thin and compose feature components.
 - [ ] **File modularity**: New UI is split into appropriate files under `src/components/<feature>/` instead of one large file.

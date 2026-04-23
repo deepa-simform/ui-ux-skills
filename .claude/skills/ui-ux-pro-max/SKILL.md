@@ -221,6 +221,15 @@ Available stacks: `html-tailwind`, `react`, `nextjs`, `vue`, `svelte`, `swiftui`
 - Prefer semantic tokens and shadcn variants over raw color/shadow inline styles.
 - Use `size-*` for equal width/height instead of paired `w-* h-*` utilities.
 - Respect Server/Client Component boundaries (`"use client"` only where needed).
+- **Always use shadcn components — no raw HTML substitutes.** Before writing any custom UI element, verify whether a shadcn component covers the use case:
+  - Sidebar/navigation → `Sidebar`, `SidebarProvider`, `SidebarMenu`, `SidebarMenuButton` (never custom `<aside>`)
+  - Tables → `Table`, `TableHeader`, `TableRow`, `TableCell`
+  - Modals/overlays → `Dialog`, `Sheet`, `Popover`, `DropdownMenu`
+  - Forms → `Input`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Form`
+  - Feedback → `Alert`, `Badge`, `Progress`, `Sonner`
+  - Layout → `Card`, `Separator`, `Tabs`, `Accordion`
+  - Charts → `ChartContainer`, `ChartTooltip` from `@/components/ui/chart`
+  - Run `npx shadcn@latest search <component>` to check for community registry components before writing custom ones.
 
 ---
 

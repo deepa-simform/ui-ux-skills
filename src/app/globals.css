@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* @import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap"); */
 
 @custom-variant dark (&:is(.dark *));
 
@@ -133,45 +134,5 @@
   }
   html {
     @apply font-sans;
-  }
-}
-
-@layer utilities {
-  .liquid-glass-bg {
-    background-color: var(--background);
-    background-image:
-      radial-gradient(
-        circle at 8% 12%,
-        color-mix(in oklab, var(--chart-1) 24%, transparent),
-        transparent 48%
-      ),
-      radial-gradient(
-        circle at 88% 4%,
-        color-mix(in oklab, var(--chart-4) 26%, transparent),
-        transparent 40%
-      ),
-      radial-gradient(
-        circle at 52% 100%,
-        color-mix(in oklab, var(--chart-2) 18%, transparent),
-        transparent 55%
-      );
-    background-attachment: fixed;
-  }
-
-  .glass-panel {
-    background: linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--glass-surface-strong) 95%, transparent),
-      color-mix(in oklab, var(--glass-surface) 92%, transparent)
-    );
-    backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
-  }
-
-  .glass-chip {
-    background: color-mix(in oklab, var(--glass-surface) 96%, transparent);
-    border-color: color-mix(in oklab, var(--glass-border) 80%, transparent);
-    backdrop-filter: blur(12px) saturate(130%);
   }
 }
