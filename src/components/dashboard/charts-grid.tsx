@@ -34,9 +34,9 @@ const growthConfig = {
 };
 
 const distributionConfig = {
-  "Core Suite": { label: "Core Suite", color: "#14b8a6" },
-  Premium: { label: "Premium", color: "#22c55e" },
-  Services: { label: "Services", color: "#fb923c" },
+  core: { label: "Core Suite", color: "#14b8a6" },
+  premium: { label: "Premium", color: "#22c55e" },
+  services: { label: "Services", color: "#fb923c" },
 };
 
 export function ChartsGrid() {
